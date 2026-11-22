@@ -1,0 +1,13 @@
+config.toml
+secrets/
+logs/
+briefs/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+venv/
+build/
+dist/
+*.egg-info/
+*.bak

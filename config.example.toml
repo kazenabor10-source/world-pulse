@@ -1,0 +1,87 @@
+# World Pulse configuration.
+# Copy this file to config.toml (or run:  python -m pulse init) and fill it in.
+# config.toml is git-ignored. Never commit real keys.
+#
+# The only key you need is a free Gemini key. Everything else has a working default.
+# Any key can also come from an environment variable (GEMINI_API_KEY, ANTHROPIC_API_KEY, ...).
+
+[general]
+# "auto": Fahrenheit and miles in the US, Celsius and km elsewhere. Or force "metric" / "imperial".
+units = "auto"
+
+[schedule]
+time = "07:00"                   # 24h time, in whatever timezone you are currently in.
+days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+# Used by `start` (the always-on loop): if the PC was asleep at digest time, still
+# deliver it on wake as long as we are no more than this many minutes late.
+grace_minutes = 120
+
+[location]
+# World Pulse works out your timezone from this PC's internet (IP) address, using free
+# services with no key (ip-api.com, then ipapi.co, then ipwho.is). The three news regions
+# are always Global, United States and United Kingdom, whatever your location.
+
+[location.override]
+# Set with:  python -m pulse here "City, Country"   Clear with:  python -m pulse here auto
+city = ""
+region = ""
+country = ""
+# timezone = "Europe/London"
+
+[location.default]
+# Used only when automatic detection fails, to pick a timezone.
+city = "London"
+region = "England"
+country = "United Kingdom"
+country_code = "GB"
+latitude = 51.5074
+longitude = -0.1278
+timezone = "Europe/London"
+
+[keys]
+gemini_api_key = ""           # THINK step (Gemini, free tier). https://aistudio.google.com/apikey
+anthropic_api_key = ""        # THINK step (Claude), optional. https://console.anthropic.com
+news_api_key = ""             # Headlines, optional (Google News RSS works without). https://newsapi.org
+reddit_client_id = ""         # Reddit, optional: a free "script" app at https://www.reddit.com/prefs/apps
+reddit_client_secret = ""
+
+[news]
+# Three regions every run: Global, United States, United Kingdom. Headlines come from NewsAPI
+# when news_api_key is set, otherwise (or if it fails) Google News RSS: the World section for
+# Global, the US edition, and the UK edition.
+enabled = true
+headlines_per_region = 6
+language = "en"
+
+[trends]
+# What people are searching right now: Google Trends daily trending searches for the US and
+# the UK. (Google has no worldwide trends feed, so Global has none.)
+enabled = true
+searches_per_region = 10
+
+[social]
+# What people are saying: top Reddit posts of the last 24 hours, titles and scores only, from
+# r/worldnews (Global), r/news (US) and r/unitedkingdom (UK). Uses Reddit's public JSON; if
+# Reddit refuses it from your network, add reddit_client_id / reddit_client_secret in [keys].
+enabled = true
+posts_per_region = 8
+
+[think]
+# Which LLM writes the digest. If it fails, the other one is tried (if it has a key), then a
+# plain no-LLM digest. Both get exactly the same prompt.
+provider = "gemini"              # gemini | claude
+gemini_model = "gemini-3.5-flash-lite"   # first choice. See what your key can use: python -m pulse gemini-models
+gemini_backup_models = ["gemini-3.8-flash"]  # tried in order if the one before is overloaded (503) or times out
+claude_model = "claude-opus-5-5"
+effort = "medium"                # Claude only: low | medium | high
+target_words = "200 to 320"
+
+[speak]
+voice = true                     # Read the digest aloud.
+voice_name = "David"             # Part of an installed voice name; the first male voice is used if not found.
+rate = 0                         # -10 (slow) .. 10 (fast)
+volume = 100                     # 0 .. 100
+
+[screen]
+# When launched by Windows Task Scheduler, keep the window open until you press Enter.
+hold_window_when_scheduled = true
