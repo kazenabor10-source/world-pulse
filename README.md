@@ -70,4 +70,4 @@ Design notes:
 
 ## Licence
 
-Released for personal and educational use.
+Released under the MIT License. See the LICENSE file for details.
